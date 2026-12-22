@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: adarsha-vidya-samste
+    runtime: docker
+    plan: 0.5c-512mb
+    rootDir: adarsha-vidya-samste
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    disk:
+      name: adarsha-uploads
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ADARSHA_DB_HOST
+        sync: false
+      - key: ADARSHA_DB_PORT
+        sync: false
+      - key: ADARSHA_DB_NAME
+        sync: false
+      - key: ADARSHA_DB_USER
+        sync: false
+      - key: ADARSHA_DB_PASSWORD
+        sync: false
+      - key: ADARSHA_UPLOAD_DIR
+        value: /var/data/adarsha-uploads
