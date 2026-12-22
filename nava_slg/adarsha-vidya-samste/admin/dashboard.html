@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="admin-head">
+    <h1>Adarsha Vidya Samste · Admin</h1>
+    <button id="logout">Log out</button>
+  </header>
+  <main class="admin-main">
+    <div id="dashboard-status" role="status"></div>
+    <section class="panel">
+      <h2>Admission enquiries</h2>
+      <div class="toolbar">
+        <input id="search" placeholder="Search name, mobile or reference">
+        <select id="filter">
+          <option value="">All statuses</option>
+          <option>NEW</option>
+          <option>CONTACTED</option>
+          <option>ADMITTED</option>
+          <option>CLOSED</option>
+        </select>
+        <button id="refresh">Refresh</button>
+        <a href="../api/admin/enquiries?format=csv">Export CSV</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reference</th><th>Student</th><th>Institution / course</th>
+              <th>Mobile</th><th>Date</th><th>Status</th><th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="enquiries"><tr><td colspan="7">Sign in to load enquiries.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Announcements</h2>
+      <p>Use the protected announcement endpoint to manage banner messages. Editing controls require an authenticated administrator.</p>
+      <form id="announcement-form">
+        <label>Announcement message<input name="message" maxlength="500" required></label>
+        <button type="submit">Add announcement</button>
+      </form>
+      <ul id="announcements"></ul>
+    </section>
+    <section class="panel">
+      <h2>Campus Gallery</h2>
+      <p>Upload and manage photos shown in the main homepage Campus Gallery. JPG and PNG images up to 5 MB are accepted.</p>
+      <div id="campus-photo-status" role="status" aria-live="polite"></div>
+      <form id="campus-photo-form" enctype="multipart/form-data">
+        <input type="hidden" name="category" value="campus">
+        <label>Photo title<input name="title" maxlength="180" required></label>
+        <label>Alternative text<input name="altText" maxlength="255" required></label>
+        <label>Description<textarea name="description" maxlength="2000"></textarea></label>
+        <label>Event date<input name="eventDate" type="date"></label>
+        <label>Photo<input name="image" type="file" accept="image/jpeg,image/png" required></label>
+        <button type="submit">Add campus photo</button>
+      </form>
+      <div id="campus-photo-items" class="gallery-admin-grid"></div>
+    </section>
+    <section class="panel">
+      <h2>Activities and Celebrations</h2>
+      <p>Upload and manage photos shown on the Activities and Celebrations page. JPG and PNG images up to 5 MB are accepted.</p>
+      <div id="activity-status" role="status" aria-live="polite"></div>
+      <form id="activity-photo-form" enctype="multipart/form-data">
+        <input type="hidden" name="category" value="activities">
+        <label>Activity title<input name="title" maxlength="180" required></label>
+        <label>Alternative text<input name="altText" maxlength="255" required></label>
+        <label>Description<textarea name="description" maxlength="2000"></textarea></label>
+        <label>Event date<input name="eventDate" type="date"></label>
+        <label>Photo<input name="image" type="file" accept="image/jpeg,image/png" required></label>
+        <button type="submit">Add activity photo</button>
+      </form>
+      <div id="activity-items" class="gallery-admin-grid"></div>
+    </section>
+    <section class="panel">
+      <h2>Management profiles</h2>
+      <p>Add individual portraits with each person's name and designation. JPG and PNG images up to 5 MB are accepted.</p>
+      <div id="management-status" role="status" aria-live="polite"></div>
+      <form id="management-form" enctype="multipart/form-data">
+        <label>Name<input name="name" maxlength="120" required></label>
+        <label>Designation<input name="designation" maxlength="160" required></label>
+        <label>Portrait photo<input name="image" type="file" accept="image/jpeg,image/png" required></label>
+        <button type="submit">Add management profile</button>
+      </form>
+      <div id="management-items" class="gallery-admin-grid"></div>
+    </section>
+  </main>
+  <script src="js/admin.js?v=20261221-2"></script>
+</body>
+</html>
